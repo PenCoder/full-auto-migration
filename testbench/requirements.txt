@@ -1,0 +1,4 @@
+# Only for testbench/fixtures/make_fixtures.py. Not needed to build a profile on the VM,
+# because the generated fixtures are committed.
+# Pinned: a different Pillow/libjpeg version can produce different JPEG bytes.
+Pillow==12.2.0
