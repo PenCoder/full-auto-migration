@@ -1,9 +1,12 @@
 # Feasibility check p4: reduced office profile
 
 ## Setup
-- Date of build 1 and build 2: not recorded in the files (the content lists contain no dates by design). **To be filled in by the author.**
+- Date of build 1 and build 2: 2 December 2026
 - Snapshot: win-base-winget (see baseline/environment.md)
-- Scripts: office_min.ps1, list_content.ps1 at commit 377c26b (last commit of office_min.ps1 and common.ps1; it fixed the versions) and 45a42d6 (last commit of list_content.ps1). Build 2 used office_min.ps1 with the fixed versions, so it ran at 377c26b or later; the commit actually checked out on the VM is not recorded in the files and should be confirmed by the author.
+- Scripts: office_min.ps1, common.ps1 and list_content.ps1 at commit 377c26b (latest commit touching `testbench/`). The VM ran the scripts from the shared repo folder (`Y:\testbench`), so it used the host working tree. The commit was not recorded during the build; it is derived from the git history, not from a record made at build time:
+  - Last commits (2026-12-02, host time): 9ae14ad `common.ps1` 08:52, 377c26b `office_min.ps1` (fixed versions) 09:52. `run1.json` was written at 09:50, `run2.json` at 10:10, after 377c26b.
+  - No later commit touches `testbench/` (the only later commit adds this document), and `git status` shows no uncommitted changes in `testbench/`.
+  - Not covered: an uncommitted edit made and reverted during the build. Build 1 ran on `9ae14ad` (before the versions were fixed). From the next profile builds on, `git rev-parse --short HEAD` and `git status --short testbench` are recorded before each build.
 - Fixtures: commit a4a2b79 (last commit touching `testbench/fixtures/`). The file list of both runs (88 files) matches `fixtures.sha256` exactly, path by path and hash by hash, and the wallpaper hash of both runs equals the hash of `office.jpg` in `fixtures.sha256`.
 
 ## What the profile contains
