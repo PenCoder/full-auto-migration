@@ -75,6 +75,8 @@ fixtures and mocks; run it for real only on the Windows VM.
 1. **Baseline is frozen after G1.** Do not edit anything in `baseline/` once the tag `baseline-g1`
    exists unless the task names an approved change log entry (`docs/thesis/CHANGELOG_BASELINE.md`).
    If code shows a rule does not work, stop and report it; do not change the rule.
+   In `baseline/app_set.yaml` only the keys named in its header are frozen; `export_method`,
+   `transfer_format` and `import_method` are planning notes and may change without a change log entry.
 2. **Do not touch measurement to improve results.** Verification rules, item states and reason codes
    follow `baseline/`. Never relax a check, skip an item, or reclassify a failure to raise a number.
 3. **Never write to `evaluation/results/`** except through the evaluation scripts, and never edit

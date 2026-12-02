@@ -1,0 +1,228 @@
+# Application set: data types migrated in the application-data layer
+#
+# One entry per data type of one application (one migration item per entry and profile).
+# Paths: A = same application on both systems; B = alternative via an open standard format;
+#        C = no common format (manual step with written instructions).
+#
+# FROZEN AT G1 (baseline): id, application, target_application, path, profiles, verification,
+# expected_state and reason_code. A change to these after G1 needs an entry in
+# docs/thesis/CHANGELOG_BASELINE.md.
+# PLANNING NOTES: export_method, transfer_format and import_method. They describe the planned
+# approach and may change during the sprints without a change log entry; the commit history
+# shows every change. Other keys (source_location, expected_limitations, risk_notes, note) describe
+# the data type and are not in either list above.
+#
+# "verification" names the identifying fields compared on Linux. A record counts as transferred
+# if all identifying fields match. Other fields are compared and reported separately.
+# Ids have the form appdata:<application>:<data type>, the same form as item_id in the reports.
+#
+# Reference: exposé, Section 4.2 (path C).
+
+version: "1.1"
+
+# Reason codes for items that do not end as "automatic". The readiness rules (p8) use the same list.
+# Final list fixed with the readiness rules (p8).
+reason_codes:
+  - proprietary_format    # no common format; manual step (path C)
+  - excluded_by_design    # credentials and similar data are never exported
+  - source_not_found      # the Windows application or its data file was not found
+  - size_limit            # file larger than the size rule
+  - no_equivalent         # no suitable Linux application
+  - not_supported         # the tool cannot handle this item
+  - version_mismatch      # the Linux version of the application is older than the Windows version and cannot read the copied database
+  - out_of_scope          # not part of what the study measures
+
+general:
+  # Credential stores are never exported (CLAUDE.md rule 4). Each store found on the source system
+  # produces one item (see credential_stores below). Cookies and session data are not copied either:
+  # only the files named in each data type are transferred.
+  excluded_by_design:
+    - saved passwords and login data (Firefox logins.json, key4.db; Edge Login Data; Thunderbird logins.json, key4.db)
+    - cookies and session data
+    - Wi-Fi keys
+  read_location_on_linux: the profile the application actually loads (from its profiles.ini or equivalent)
+  application_must_be_closed: true   # export and import only while the application is not running
+  sqlite_companion_files: copy the -wal and -shm files next to a SQLite database too, if they exist
+  profile_choice_on_windows: the profile named in the [Install...] section of profiles.ini first; if there is none, the profile with Default=1
+  # Order and merging. Path B never replaces existing data.
+  apply_order:
+    - path A items are applied first: their files are copied
+    - path B items are then merged into the result
+  versions_recorded: the Windows and Linux versions of every application are recorded per run (content list on Windows, verification output on Linux). The profiles install the versions fixed in test_profiles.md; no version is required to match between Windows and Linux.
+
+# One item per credential store found. Expected result: state not_migrated, reason excluded_by_design.
+credential_stores:
+  - id: appdata:firefox:credentials
+    application: Mozilla Firefox
+    profiles: [student, home, technical]
+    files: [logins.json, key4.db]
+    verification:
+      expected_state: not_migrated
+      reason_code: excluded_by_design
+      check: the files are not in the bundle and are not written on Linux
+
+  - id: appdata:edge:credentials
+    application: Microsoft Edge
+    profiles: [office, student]
+    files: [Login Data]
+    verification:
+      expected_state: not_migrated
+      reason_code: excluded_by_design
+      check: the file is not in the bundle and is not written on Linux
+
+  - id: appdata:thunderbird:credentials
+    application: Mozilla Thunderbird
+    profiles: [office, technical]
+    files: [logins.json, key4.db]
+    verification:
+      expected_state: not_migrated
+      reason_code: excluded_by_design
+      check: the files are not in the bundle and are not written on Linux
+
+data_types:
+
+  - id: appdata:firefox:bookmarks
+    application: Mozilla Firefox
+    target_application: Mozilla Firefox
+    path: A
+    profiles: [student, home, technical]
+    source_location: '%APPDATA%\Mozilla\Firefox\Profiles\<profile>\places.sqlite (profile chosen as in general.profile_choice_on_windows)'
+    export_method: copy places.sqlite and favicons.sqlite, with their -wal and -shm files if present, from the profile into the bundle
+    transfer_format: SQLite database (Firefox's own format)
+    import_method: place the files in the profile of Firefox on Linux (~/.mozilla/firefox/<profile>/), created first if missing
+    verification:
+      identifying_fields: [url, folder_path]
+      other_fields_reported: [title, position_in_folder]
+      source_of_truth: bookmark list written by the profile script
+    expected_limitations:
+      - may fail with version_mismatch if the Linux version of Firefox is older than the Windows version (the application's own database is copied)
+      - favicons may be missing until pages are visited
+    risk_notes:
+      - the profile folder on Linux has a random name; the profile must be registered in profiles.ini so that Firefox loads it
+
+  - id: appdata:firefox:history
+    application: Mozilla Firefox
+    target_application: Mozilla Firefox
+    path: A
+    profiles: [student, home, technical]
+    source_location: same places.sqlite as appdata:firefox:bookmarks
+    export_method: transferred together with appdata:firefox:bookmarks
+    transfer_format: SQLite database
+    import_method: together with appdata:firefox:bookmarks
+    verification:
+      identifying_fields: [url]
+      other_fields_reported: [visit_count, title]
+      source_of_truth: history list written by the profile script
+    expected_limitations:
+      - may fail with version_mismatch if the Linux version of Firefox is older than the Windows version (the application's own database is copied)
+      - history older than Firefox's expiry limits may be removed by Firefox itself
+
+  - id: appdata:edge:bookmarks
+    application: Microsoft Edge
+    target_application: Mozilla Firefox
+    path: B
+    profiles: [office, student]
+    source_location: '%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Bookmarks (JSON)'
+    export_method: read the Bookmarks JSON and convert it to a Netscape HTML bookmark file
+    transfer_format: Netscape HTML bookmark file (open, commonly used), kept in the bundle
+    import_method: the tool reads the HTML file and writes the bookmarks directly into places.sqlite of the Firefox profile on Linux while Firefox is closed, into a folder named "From Microsoft Edge". Existing bookmarks are never replaced (the Firefox preference browser.places.importBookmarksHTML is not used, because it may replace bookmarks). Applied after path A items.
+    verification:
+      identifying_fields: [url, folder_path]    # folder_path is checked inside the folder "From Microsoft Edge"
+      other_fields_reported: [title]
+      source_of_truth: bookmark list written by the profile script
+    expected_limitations:
+      - Edge "Favorites bar" and "Other favorites" become sub folders of "From Microsoft Edge"; the exact folder mapping is fixed in the verification rules (p7)
+      - Edge collections, favicons and sync state are not transferred
+    risk_notes:
+      - direct write to SQLite: the tool must fill the Firefox tables (moz_places, moz_bookmarks) correctly, including GUIDs; Firefox must have created the profile once before
+
+  - id: appdata:thunderbird:local_messages
+    application: Mozilla Thunderbird
+    target_application: Mozilla Thunderbird
+    path: A
+    profiles: [office, technical]
+    source_location: '%APPDATA%\Thunderbird\Profiles\<profile>\Mail\Local Folders\'
+    export_method: copy the Local Folders directory (mbox files and their .msf index files) into the bundle
+    transfer_format: mbox (Thunderbird's own format, an open standard). The profile script sets the mbox store type (the Thunderbird default, not maildir) and records it.
+    import_method: place the files in Mail/Local Folders/ of the Thunderbird profile on Linux; .msf files are rebuilt by Thunderbird if needed
+    verification:
+      identifying_fields: [message_id]
+      other_fields_reported: [folder, subject]
+      source_of_truth: message list written by the profile script
+    expected_limitations:
+      - mbox messages are version-independent
+      - whether message tags and read status survive the transfer is to be checked in sprint 3
+
+  - id: appdata:thunderbird:contacts
+    application: Mozilla Thunderbird
+    target_application: Mozilla Thunderbird
+    path: A
+    profiles: [office, technical]
+    source_location: '%APPDATA%\Thunderbird\Profiles\<profile>\abook.sqlite (Personal Address Book)'
+    export_method: copy abook.sqlite, with its -wal and -shm files if present, into the bundle
+    transfer_format: SQLite database (Thunderbird's own format)
+    import_method: place abook.sqlite in the Thunderbird profile on Linux
+    verification:
+      identifying_fields: [display_name, primary_email]
+      other_fields_reported: [phone_numbers, notes]
+      source_of_truth: contact list written by the profile script
+    expected_limitations:
+      - may fail with version_mismatch if the Linux version of Thunderbird is older than the Windows version (the application's own database is copied)
+
+  - id: appdata:thunderbird:account_settings
+    application: Mozilla Thunderbird
+    target_application: Mozilla Thunderbird
+    path: A
+    profiles: [office, technical]
+    source_location: '%APPDATA%\Thunderbird\Profiles\<profile>\prefs.js'
+    export_method: copy prefs.js; rewrite Windows paths in it to the Linux profile path during restore
+    transfer_format: Thunderbird preference file
+    import_method: place the rewritten prefs.js in the Thunderbird profile on Linux
+    verification:
+      identifying_fields: [account_name, local_folder_path_valid]
+      other_fields_reported: []
+      source_of_truth: account settings written by the profile script (one local account "Local test account", no server, no password)
+    expected_limitations:
+      - only the local account used in the profiles is tested; server accounts are out of scope
+      - prefs.js carries all preferences of the profile, not only the account settings; they all move with it
+      - may fail with version_mismatch if the Linux version of Thunderbird is older than the Windows version (the application's own database is copied)
+
+  - id: appdata:outlook:contacts
+    application: Microsoft Outlook (classic)
+    target_application: Mozilla Thunderbird
+    path: B
+    profiles: [office]
+    source_location: contacts folder of the default Outlook data file (PST) of classic Outlook
+    export_method: export every contact as vCard 2.1 (Outlook's own format) through Outlook's automation interface. Needs classic Outlook (Microsoft 365, snapshot win-office); the pre-installed new Outlook is not a source.
+    transfer_format: vCard 2.1 (.vcf) in the bundle; the tool converts it before writing to Thunderbird
+    import_method: the tool writes the contacts directly into a separate Thunderbird address book named "From Outlook" (its own .sqlite file, registered in prefs.js). abook.sqlite is not touched. Applied after path A items.
+    verification:
+      identifying_fields: [display_name, primary_email]    # checked in the address book "From Outlook"
+      other_fields_reported: [phone_numbers, company, postal_address, notes]
+      source_of_truth: contact list written by the profile script
+      if_source_missing:    # classic Outlook or its data file not found
+        expected_state: not_migrated
+        reason_code: source_not_found
+    expected_limitations:
+      - fields without a vCard equivalent, contact photos and categories may be lost; counted under other_fields_reported
+      - direct write to SQLite (see risk_notes)
+    risk_notes:
+      - direct write to the SQLite file of an address book: the tool must follow Thunderbird's table layout and register the address book in prefs.js; Thunderbird has no command-line import. This is the riskiest method in this file.
+
+  - id: appdata:outlook:mailbox
+    application: Microsoft Outlook (classic)
+    target_application: Mozilla Thunderbird
+    path: C
+    profiles: [office]
+    source_location: default Outlook data file (PST)
+    export_method: none; the PST file is not converted automatically (see exposé, Section 4.2)
+    transfer_format: none
+    import_method: none; the migration report contains step-by-step instructions for moving the mail by hand
+    verification:
+      identifying_fields: []
+      expected_state: manual
+      reason_code: proprietary_format
+      check: the migration report contains the instructions for this item
+    expected_limitations:
+      - the mail itself does not arrive automatically; that is the expected result for path C
+    note: Linux tools exist that convert PST to mbox (for example readpst); using one would move this item from path C towards path B. This is out of scope and mentioned in the discussion.
