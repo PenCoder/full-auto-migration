@@ -1,0 +1,455 @@
+{
+    "schema_version":  "1.1",
+    "files":  [
+                  {
+                      "path":  "Desktop/flyer.pdf",
+                      "sha256":  "b447224ce3ed4399f2cb18ddd33251e8c59496ffc59ab719a762c29ef9af0d37"
+                  },
+                  {
+                      "path":  "Desktop/notes.docx",
+                      "sha256":  "328b2a14f668f58a193d742885663d1946ed15fd467656fcf98b94f14e0de739"
+                  },
+                  {
+                      "path":  "Desktop/todo.txt",
+                      "sha256":  "a30dbe5adc0aaad076a15976a97f0895813ed91a05d720ec46e6457fa989fd04"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-01.pdf",
+                      "sha256":  "6168792a10933f60c8c5ca3dc7ca8231c69b4039211724b87aa1fd1ead57ee7c"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-02.pdf",
+                      "sha256":  "0133e867352e67ee2d7967521fe2f528fc4c86cc3d7a519e0331b614cece85d8"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-03.pdf",
+                      "sha256":  "dca98bf79eb0164187354197fd6b281a5556271778002680c6fed5a0187f7949"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-04.pdf",
+                      "sha256":  "3dd36e95bd63a4d76cb7ce2389512538303093ab160934e2b6e05f4547f9a25f"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-05.pdf",
+                      "sha256":  "1da0e458847768a2c66d242fa68102a4b81167928a0ca1c747410e8851538f1e"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-06.pdf",
+                      "sha256":  "a588d8dee9bb7cf06018f9c0b323ea9f6a1087deb06bbe0f858ae044b2bf7931"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-07.pdf",
+                      "sha256":  "a550d4d9d435bdaccfe1efe70e7e7175060f72494041b1daa1bc2994b6c7d6ef"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-08.pdf",
+                      "sha256":  "db752da7d68ec3ba6d7daf5761a2c122eaa421def5afb788a68703cb3454dfb2"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-09.pdf",
+                      "sha256":  "0b5d9df3d3ca48f699b993fc157521732f794f127e4694282322f8354b18cf98"
+                  },
+                  {
+                      "path":  "Documents/Archive/2024/archive-2024-10.pdf",
+                      "sha256":  "f45224cc7cb6ee617c5687fe93312fec31a2183e99f56a75f0997bd4cb33f3d3"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-01.pdf",
+                      "sha256":  "6d6dd8e2c1489e3b1b9ae16db9c1881c624af462e362cb3bc74a0177f78cd8cf"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-02.pdf",
+                      "sha256":  "eef58b8e9d46188e78c0d09bf609636cb0559fc5cf9cad68afda33e429e96c1e"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-03.pdf",
+                      "sha256":  "e03c6102f0ee73abfe68033367099190dae1839090847bd516a494195fdae6f0"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-04.pdf",
+                      "sha256":  "e4d55f8add2b0cfdf5f16cf471d2705476d57777ff9faf1288ca44e11becc3cd"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-05.pdf",
+                      "sha256":  "30363d5f6e7115254653cfc58ac38216c0bd191e87aa553dd7b9b33faa084532"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-06.pdf",
+                      "sha256":  "34610d7985c372c1a71576a3e8160f972393f61de0c35a9f33003ae3a4943928"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-07.pdf",
+                      "sha256":  "b97d4c9ec48959319cbcdd278db7fa6561ba5e6ad8c99d9ea41a30929cb863a7"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-08.pdf",
+                      "sha256":  "1c41abf584b9ffab671942992002dc7bed5dfd47476ae4b0d1ab5fdb2abf643e"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-09.pdf",
+                      "sha256":  "7f199e5c58a796c3dccddf0b0045e064012a49baaee23e4a1686da83acb03f09"
+                  },
+                  {
+                      "path":  "Documents/Archive/2025/archive-2025-10.pdf",
+                      "sha256":  "e3f940ad0f9e189573dbee537fb6ba356065ede65bf68a4f90c1bc74613a0610"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-01.pdf",
+                      "sha256":  "9076c4f7a599cb38b4c7d6f63a1f9fb8ec3044a849a86bfe9ba0d544e1d1705d"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-02.pdf",
+                      "sha256":  "3d3521fded3cbe7fac90d09871cd098e27b7012968a210ee7794355eaed192c3"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-03.pdf",
+                      "sha256":  "fcc0398c5022e60c34837becd7bebb59d7fcc65433c8f3bf404a969b9c156d36"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-04.pdf",
+                      "sha256":  "2eb508ebde2883c4c8963e0391be545f1cc8de32b250e6268d211887121e33d6"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-05.pdf",
+                      "sha256":  "21b66be892882cc98988b353802e9317e583bd6c9f91918ad76757b005a43da9"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-06.pdf",
+                      "sha256":  "355da41d8bf67b1e0a22a21d322794e88d899f46e68156161e91b048734c1e35"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-07.pdf",
+                      "sha256":  "9d587015f10874f491a69e0c39341ee5d0752b54f0c7ae740b4fdbf4fb386431"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-08.pdf",
+                      "sha256":  "52ba14d2f0f70bc8ddb6e3ca5c661971ddbcc394b338a71b6147fa98580254ce"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-09.pdf",
+                      "sha256":  "fcb72686beecf5c50215a30d55be631460e7ef2be4c446fb94a843024e4cf84a"
+                  },
+                  {
+                      "path":  "Documents/Archive/2026/archive-2026-10.pdf",
+                      "sha256":  "49dda48822e8da7dbd83e4058e4477209fb922db4ecd6e3d3cf26d10416fc73e"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-01.xlsx",
+                      "sha256":  "0c3757baea944ec592aa437666e751285e1599ae689f6de807b30c3d0ea33281"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-02.xlsx",
+                      "sha256":  "efe3d531c192130b45c075e247cb9943edbbdaba2ec0bc81bc0a31652e46205c"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-03.xlsx",
+                      "sha256":  "073f7ce368c10fb81a9483ec653ce0d9aa8153f5e7d252f641f46a58e0f2f2e3"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-04.xlsx",
+                      "sha256":  "b69c3475452e4a220ae6a1f73cb66dbc7a889c0a17903676ead90757943236a8"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-05.xlsx",
+                      "sha256":  "ae96495301f8456163648c315c97a486b2bb6a598acdf4f210558da74ce19120"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-06.xlsx",
+                      "sha256":  "bcf3e9108d12e853aaf1a216c822dfd437cb086ebe71ceeaeb6b8db2b99f4b29"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-07.xlsx",
+                      "sha256":  "c183e1a574f6302f87fdd7e48312a8ae5ec6465389bed1eae0a80ec540135093"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-08.xlsx",
+                      "sha256":  "94d5ad77de6b312fb50b5622ee2b7ccc111bcf70b55a0ad55788f6644e7605b6"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-09.xlsx",
+                      "sha256":  "2823afe9aacf803e431a19fd45f25747f9b65571a458f1eb0fd5f5fafaa557e2"
+                  },
+                  {
+                      "path":  "Documents/Work/budget-10.xlsx",
+                      "sha256":  "d26091d9419ddaf02562006ed3c92a86fc548e67f7fff9a2b88ce1fa318ec6c2"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-01.pdf",
+                      "sha256":  "dd709bbaa5232abf292904e866a228951f30fd5df6f04724567928ad5434a7fc"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-02.pdf",
+                      "sha256":  "a9e00418a2f701b1aa2035aaace47d2cb13cdbdc6e0247703fd405a92e3b3638"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-03.pdf",
+                      "sha256":  "73bcfe46af4687663613a72bdb1f4365b42e6ed53cf6cb77b43dfa89bd7ce6e9"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-04.pdf",
+                      "sha256":  "f530ecedb1c3394ff20dd0743e847acb7acf327a4b6efa1629e22a0a94edf3c0"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-05.pdf",
+                      "sha256":  "134ffb02c38d5f66776188a8e802a1d4324c0d6de02e22527a5bc784362ba738"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-06.pdf",
+                      "sha256":  "f6b4c9d26dc597068ae3202c9e50b52d8b68f9dc8de03daeee69a82f5738c6ef"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-07.pdf",
+                      "sha256":  "e14b691b9d8bc01cb7bb33a65fcf2e7883702dda3fb967856eff1da3f8f6b070"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-08.pdf",
+                      "sha256":  "ffe85a61ed01e90d928a7b7794de7cf55c4f5a51a2e91457891d39ea6319ab11"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-09.pdf",
+                      "sha256":  "018cabd56e96628d0ab8033b0554bf40986aeb3cc36700875dd7e2f7c37a234a"
+                  },
+                  {
+                      "path":  "Documents/Work/invoice-10.pdf",
+                      "sha256":  "cff940b28d5f4c28c775b978a309671824161d180d685f0a2be73e211e3f98de"
+                  },
+                  {
+                      "path":  "Documents/Work/report-01.docx",
+                      "sha256":  "7c30ed18d90095360fdf455f45d2d446fa03279d9a3a3c6bca6df28663a0e8ce"
+                  },
+                  {
+                      "path":  "Documents/Work/report-02.docx",
+                      "sha256":  "6ae745cdfc5af9a713f28a3a1036834d2290d296f4e94cd387e8f5fbc93f287d"
+                  },
+                  {
+                      "path":  "Documents/Work/report-03.docx",
+                      "sha256":  "a7f824a57ae921a77933ffa5090ff749c8937806edf7575f291df23c167b7609"
+                  },
+                  {
+                      "path":  "Documents/Work/report-04.docx",
+                      "sha256":  "9122852bb3b6df112271380e9c4f2f6d943c86d26c5bb4cab370b2d43a6a1520"
+                  },
+                  {
+                      "path":  "Documents/Work/report-05.docx",
+                      "sha256":  "c8a471ab37b8b2e6c7afeb8cc69b491572e0d75a3e323605f8366bd153716949"
+                  },
+                  {
+                      "path":  "Documents/Work/report-06.docx",
+                      "sha256":  "4edcc0f32415ded6151abd66955818f1d2d76777441864a6157c3085ff664179"
+                  },
+                  {
+                      "path":  "Documents/Work/report-07.docx",
+                      "sha256":  "bb582844d30a044b19b0e80b33a719eecb4dac4a7c325515b79f0be1e3af22de"
+                  },
+                  {
+                      "path":  "Documents/Work/report-08.docx",
+                      "sha256":  "d596d941c0077ed08169bf4a2b605309e44fa67f166dabfef9a5b1d6381467fc"
+                  },
+                  {
+                      "path":  "Documents/Work/report-09.docx",
+                      "sha256":  "46a38a4bdabf0fa1b3fc365c19f3b1b8de494bb10f07979b636618efa974b86a"
+                  },
+                  {
+                      "path":  "Documents/Work/report-10.docx",
+                      "sha256":  "ba36b2edc6af894b9d1744a16140ef3f41888e219c494b9bb231890e01123449"
+                  },
+                  {
+                      "path":  "Documents/Work/report-11.docx",
+                      "sha256":  "2f1aa33f116e240af4c28defcd6569c1355b97f4f90621c90950146a0d81d23f"
+                  },
+                  {
+                      "path":  "Documents/Work/report-12.docx",
+                      "sha256":  "48153f2bfb655bcbb0a7d009d3d1a5422a12973e57ca76392af0bf005ddc6640"
+                  },
+                  {
+                      "path":  "Documents/Work/report-13.docx",
+                      "sha256":  "00afd34e33dbf03b6fc86812339403431f7f79372b388e97cb7c7666c77b4156"
+                  },
+                  {
+                      "path":  "Documents/Work/report-14.docx",
+                      "sha256":  "49b36c7fae4dfe81b1cf0c85a2bc6da1963814b65defeea66439d96d3c4f4ff0"
+                  },
+                  {
+                      "path":  "Documents/Work/report-15.docx",
+                      "sha256":  "0bcf236d91a15a77b818fe34aafa48de7c4c9de0933df102f4c2e56a2a2f700d"
+                  },
+                  {
+                      "path":  "Documents/Work/report-16.docx",
+                      "sha256":  "d09d9f9bb4182a9c07a1aef88fb738a54367bf8faed77b40ad9c50dab1b690b2"
+                  },
+                  {
+                      "path":  "Documents/Work/report-17.docx",
+                      "sha256":  "694ba98288c72fdf2e6d8364f1acef75b22abef2390e640e8bf6b690373144f2"
+                  },
+                  {
+                      "path":  "Documents/Work/report-18.docx",
+                      "sha256":  "ad3a6c612222c7cff09130cf1dadd7bf2a2b68a5c35cf406d5da673d563ad195"
+                  },
+                  {
+                      "path":  "Documents/Work/report-19.docx",
+                      "sha256":  "737d921e1c6b706b09c16a48f98d86338fe0f4322c665f469f25e7b42ad9d142"
+                  },
+                  {
+                      "path":  "Documents/Work/report-20.docx",
+                      "sha256":  "b411c1f53b88ecbef75cbc5c65bed93efdd683f3557607d2232db4673ee3f6e4"
+                  },
+                  {
+                      "path":  "Documents/Work/slides-01.pptx",
+                      "sha256":  "2b963056606e5048adae38eb88f25d6994b4f11437f701b619d516e4e336d075"
+                  },
+                  {
+                      "path":  "Documents/Work/slides-02.pptx",
+                      "sha256":  "a1e849646963d5521171a259c31c8f5a832119adae0452908a497896324daab7"
+                  },
+                  {
+                      "path":  "Documents/Work/slides-03.pptx",
+                      "sha256":  "0c65b8e7562b1e2b05a81b2a4b05ed00fafbd6a20a9d84638925819fffe40e31"
+                  },
+                  {
+                      "path":  "Documents/Work/slides-04.pptx",
+                      "sha256":  "911bb7eea48827865be99d2f786bdca7769645c2bc179e39e7dede75ceafdc16"
+                  },
+                  {
+                      "path":  "Documents/Work/slides-05.pptx",
+                      "sha256":  "571a49cc547ebb292341d09ec697506bf371b9444f22045e2613e95bbca49f6b"
+                  },
+                  {
+                      "path":  "Pictures/photo-01.jpg",
+                      "sha256":  "b2ee769442b9f7bd59b0baa9fed779eb66f9d0e8fbf0993fa8f62909c74e655c"
+                  },
+                  {
+                      "path":  "Pictures/photo-02.jpg",
+                      "sha256":  "9f2e9aaa3bd4acd5786d24066770a8a4fe319d27d3d88b01f1d5a730022a836d"
+                  },
+                  {
+                      "path":  "Pictures/photo-03.jpg",
+                      "sha256":  "d1b7bfbf36d29b476778428818b3ce4c79077c2a7e8a52db8a36613238c38d4c"
+                  },
+                  {
+                      "path":  "Pictures/photo-04.jpg",
+                      "sha256":  "bd14d0e5ea60aa09d87f56f3b99fd18b7bedd72a6e9b1ed6786879376b54da8f"
+                  },
+                  {
+                      "path":  "Pictures/photo-05.jpg",
+                      "sha256":  "bea80bf045a7cf8e8d3cf6893a42caf38ba903fa36f62a32acf708d8f87ebcbb"
+                  },
+                  {
+                      "path":  "Pictures/photo-06.jpg",
+                      "sha256":  "d111cec1aae269bbdfa8327dc38df5cc94928b3b4156062cc585912190887cef"
+                  },
+                  {
+                      "path":  "Pictures/photo-07.jpg",
+                      "sha256":  "a443d9e68c71e876a518a643483923c9e682f69f719f04be7ba36e00deffccf0"
+                  },
+                  {
+                      "path":  "Pictures/photo-08.jpg",
+                      "sha256":  "80e1d33ef38e1705ad1b84cbd83eb08c92ab162cd508b1edabf5d4c976639565"
+                  },
+                  {
+                      "path":  "Pictures/photo-09.jpg",
+                      "sha256":  "b397926faf48908c31a02ddb4410bcc3d06247b5098a5ed84c4de0a3b18b4c1c"
+                  },
+                  {
+                      "path":  "Pictures/photo-10.jpg",
+                      "sha256":  "2d1bd54db83452c31275225733a3c1e39d798659456b287c269324dd11548181"
+                  }
+              ],
+    "apps_registry":  [
+                          {
+                              "display_name":  "7-Zip 26.06 (x64 edition)",
+                              "version":  "26.06.00.0"
+                          },
+                          {
+                              "display_name":  "Microsoft Edge",
+                              "version":  "158.0.4370.45"
+                          },
+                          {
+                              "display_name":  "Microsoft OneDrive",
+                              "version":  "26.212.1029.0006"
+                          },
+                          {
+                              "display_name":  "Mozilla Maintenance Service",
+                              "version":  "161.0"
+                          },
+                          {
+                              "display_name":  "Mozilla Thunderbird (x64 en-US)",
+                              "version":  "161.0"
+                          },
+                          {
+                              "display_name":  "Oracle VirtualBox Guest Additions 7.2.8",
+                              "version":  "7.2.8.173730"
+                          }
+                      ],
+    "apps_winget":  [
+                        {
+                            "id":  "7zip.7zip",
+                            "version":  "26.06.00.0"
+                        },
+                        {
+                            "id":  "Microsoft.AppInstaller",
+                            "version":  "1.29.380.0"
+                        },
+                        {
+                            "id":  "Microsoft.DotNet.Native.Runtime",
+                            "version":  "2.2.28604.0"
+                        },
+                        {
+                            "id":  "Microsoft.Edge",
+                            "version":  "158.0.4370.45"
+                        },
+                        {
+                            "id":  "Microsoft.OneDrive",
+                            "version":  "26.212.1029.0006"
+                        },
+                        {
+                            "id":  "Microsoft.Outlook",
+                            "version":  "1.2026.1026.100"
+                        },
+                        {
+                            "id":  "Microsoft.Teams",
+                            "version":  "26304.1207.5384.858"
+                        },
+                        {
+                            "id":  "Microsoft.UI.Xaml.2.8",
+                            "version":  "8.2501.31001.0"
+                        },
+                        {
+                            "id":  "Microsoft.VCLibs.14",
+                            "version":  "14.0.33519.0"
+                        },
+                        {
+                            "id":  "Microsoft.VCLibs.Desktop.14",
+                            "version":  "14.0.33728.0"
+                        },
+                        {
+                            "id":  "Microsoft.WindowsAppRuntime.1.5",
+                            "version":  "1.5.8"
+                        },
+                        {
+                            "id":  "Microsoft.WindowsAppRuntime.1.6",
+                            "version":  "1.6.5"
+                        },
+                        {
+                            "id":  "Microsoft.WindowsAppRuntime.1.8",
+                            "version":  "1.8.12"
+                        },
+                        {
+                            "id":  "Microsoft.WindowsTerminal",
+                            "version":  "1.18.10301.0"
+                        },
+                        {
+                            "id":  "Mozilla.Thunderbird",
+                            "version":  "161.0"
+                        }
+                    ],
+    "settings":  {
+                     "keyboard_layout":  [
+                                             "0409:00000407"
+                                         ],
+                     "time_zone":  "W. Europe Standard Time",
+                     "wallpaper":  {
+                                       "file_name":  "office.jpg",
+                                       "sha256":  "64b3d52ea290b9edca3efa4c4cef6342737ced2c7c1639e56152d432a400f6ac"
+                                   }
+                 }
+}

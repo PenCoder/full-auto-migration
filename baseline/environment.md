@@ -33,3 +33,5 @@ Recorded: 01/12/2026
 | Date | Change | Reason |
 |---|---|---|
 | 01/12/2026 | Initial setup | Planning phase, task p2 |
+| 02/12/2026 | Repo Directory Share | Sharing directory to the repo, task p4 |
+| 02/12/2026 | Winget source | winget source failed on fresh install; fixed by installing source.msix by hand; snapshot win-base-winget |
