@@ -49,7 +49,8 @@ function Install-WingetApp {
         [string]$Version
     )
 
-    $wingetArgs = @('install', '--exact', '--id', $Id,
+    # --source winget: use only the winget community repository, not the Microsoft Store source.
+    $wingetArgs = @('install', '--exact', '--id', $Id, '--source', 'winget',
         '--accept-source-agreements', '--accept-package-agreements', '--silent')
     if ($Version) { $wingetArgs += @('--version', $Version) }
 
