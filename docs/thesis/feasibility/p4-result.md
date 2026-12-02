@@ -29,7 +29,20 @@
   - Time zone: `W. Europe Standard Time`
   - Wallpaper: `office.jpg`, SHA-256 `64b3d52ea290b9edca3efa4c4cef6342737ced2c7c1639e56152d432a400f6ac`
 
-Both runs list 6 programs in the registry section and 15 packages in the winget section.
+Scope: the reduced office profile from test_profiles.md ("Build order for the feasibility check"). Not included: the 600 MB video, application data, Microsoft 365. These follow in sprint 1 (b1).
+
+The registry section lists 6 programs, the same in both runs (run2.json). Two are the installed applications; the other four are not part of the profile:
+
+| Registry name | Version | Origin |
+|---|---|---|
+| 7-Zip 26.06 (x64 edition) | 26.06.00.0 | profile (installed by `office_min.ps1`) |
+| Mozilla Thunderbird (x64 en-US) | 161.0 | profile (installed by `office_min.ps1`) |
+| Mozilla Maintenance Service | 161.0 | installed together with Thunderbird |
+| Oracle VirtualBox Guest Additions 7.2.8 | 7.2.8.173730 | test bench (in snapshot win-base) |
+| Microsoft Edge | 158.0.4370.45 | Windows |
+| Microsoft OneDrive | 26.212.1029.0006 | Windows |
+
+The winget section lists 15 packages. Besides `7zip.7zip` and `Mozilla.Thunderbird`, these are 13 Windows and Store components: Microsoft.AppInstaller, Microsoft.DotNet.Native.Runtime, Microsoft.Edge, Microsoft.OneDrive, Microsoft.Outlook, Microsoft.Teams, Microsoft.UI.Xaml.2.8, Microsoft.VCLibs.14, Microsoft.VCLibs.Desktop.14, Microsoft.WindowsAppRuntime.1.5, .1.6 and .1.8, and Microsoft.WindowsTerminal.
 
 ## Result
 - compare_content.py (`python testbench/compare_content.py docs/thesis/feasibility/p4/run1.json docs/thesis/feasibility/p4/run2.json`, exit code 0):
@@ -48,3 +61,5 @@ Both runs list 6 programs in the registry section and 15 packages in the winget 
 ## Consequences for the test bench
 - Every build starts from win-base-winget.
 - Application versions are fixed in the profile scripts.
+- The registry and winget lists include programs that belong to the test bench or to Windows itself (e.g. VirtualBox Guest Additions, Microsoft Edge, OneDrive, the Store components). They must be listed in the baseline as excluded from measurement, or recorded with their expected result. The migration tool would otherwise find them on Windows and try to map them to Linux.
+- Windows time zone IDs differ from Linux (IANA) names. Verification needs a fixed mapping (e.g. W. Europe Standard Time → Europe/Berlin), defined with the verification rules (p7).
