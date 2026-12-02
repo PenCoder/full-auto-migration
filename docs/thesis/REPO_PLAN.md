@@ -116,6 +116,10 @@ CLAUDE.md                         guidance for Claude Code
 | 3 (weeks 9–10) | `appdata/thunderbird.py` (A) · `appdata/outlook_contacts.py` (B, PST as instructions, C) · settings: keyboard, language, time zone, default apps · readiness report |
 | Buffer (week 11) | One test profile end to end · defects · `git tag tool-g2` |
 
+### Test-bench rules
+
+- Profiles, bundles and run outputs must not lie under a path containing an excluded folder name (`temp`, `tmp`, `venv`, …). The tool skips a file if any folder of its absolute path has such a name (`baseline/readiness_rules.yaml`, `limits.excluded_folder_names`; consistency check C41).
+
 ### Step 3 · weeks 12–14 (G3)
 
 - Run every test profile three times; raw output to `evaluation/results/<profile>/run-<n>/`.
