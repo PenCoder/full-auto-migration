@@ -31,6 +31,11 @@ Recorded: 01/12/2026
   | firefox | 146.0.1+linuxmint1+zena | 161.0+linuxmint1 |
   | thunderbird | 1:140.6.0esr+linuxmint1+zena | 1:153.8.0esr+linuxmint1 |
   The Ubuntu entries (`1:1snap1-0ubuntu5`, `2:1snap1-0ubuntu3`) are snap stubs from archive.ubuntu.com with a lower priority (500) than the Mint repository (700).
+- Application versions after `apt upgrade` (`apt policy firefox thunderbird`, recorded 02/12/2026):
+  | Package | Installed = Candidate |
+  |---|---|
+  | firefox | 161.0+linuxmint1 |
+  | thunderbird | 1:153.8.0esr+linuxmint1 |
 - Planned (task p5d): Mint is updated once with `apt upgrade` before G1 (snapshot mint-updated), and the resulting versions are recorded here. Once the reference set is frozen, the package cache for all expected Linux equivalents is filled. Only the tool installation and the final snapshot mint-clean happen in week 11. The table above stays as the state of 02/12/2026.
 
 ## Bundle transfer
@@ -43,3 +48,4 @@ Recorded: 01/12/2026
 | 02/12/2026 | Repo Directory Share | Sharing directory to the repo, task p4 |
 | 02/12/2026 | Winget source | winget source failed on fresh install; fixed by installing source.msix by hand; snapshot win-base-winget |
 | 02/12/2026 | Application versions | Recorded apt policy for Firefox and Thunderbird on the Mint VM, for the reason code version_mismatch in app_set.yaml (task p6) |
+| 02/12/2026 | Mint updated | apt upgrade done; Firefox 161.0 and Thunderbird 153.8.0 ESR recorded (task p5d) |
