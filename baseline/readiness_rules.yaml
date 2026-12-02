@@ -1,0 +1,199 @@
+# Readiness rules: predicted state of every migration item before migration (RQ2)
+#
+# Source: exposé Table 5, extended with the decisions in app_set.yaml (p6) and
+# verification_rules.md (p7). Frozen at G1 (tag baseline-g1). Changes after G1 need
+# prior agreement and an entry in docs/thesis/CHANGELOG_BASELINE.md.
+#
+# How the rules are applied:
+# - One prediction per item. Items and item ids are the same as in verification (V0.4).
+# - Within a layer, rules are checked from top to bottom; the first rule whose
+#   condition holds gives the predicted state and reason code.
+# - Every item gets exactly one prediction. If no rule matches, the item is predicted
+#   not_migrated with reason "unpredicted", and this is reported as a rule gap.
+
+version: "1.0"
+
+# ---------------------------------------------------------------------------
+# Inputs the readiness report reads. All are produced on Windows before the bundle,
+# except target_versions, which describes the Linux target.
+# ---------------------------------------------------------------------------
+inputs:
+  inventory:
+    files: path, size, selected by the configuration (yes/no)
+    applications: winget id (or local:<name> if winget does not know the application), display name, version
+    application_data: data stores found for the applications in app_set.yaml
+    settings: values of S1–S7
+  mapping: the result of the mapping chain per application (proposed package, source apt/external/none, stage)
+  app_set: baseline/app_set.yaml (data types, paths A/B/C)
+  tool_capabilities: list of settings the tool version can apply on Linux (shipped with the tool)
+  excluded_programs: programs that create no item. An input of the unattended config. Measured runs - the registry list of snapshot win-base (recorded in environment.md); empty for normal users. verification_rules.md V3.6 refers to the same list.
+  target_versions: versions of the path A applications on the Linux target. An input of the unattended config - from snapshot mint-updated for now, from mint-clean for the evaluation (recorded in environment.md).
+  hardware_check: result of the tool's compatibility check (warnings only)
+
+limits:
+  max_file_size_bytes: 524288000   # 500 MiB (500 * 1024 * 1024); the tool skips files larger than this
+  # Names the tool never copies (source: src/backup/manifest.py:42-71, _JUNK_DIR_NAMES). The tool compares
+  # them case-insensitively with every component of the file's absolute path (manifest.py:166-168).
+  excluded_folder_names:
+    - node_modules
+    - .npm
+    - .nuget
+    - .cargo
+    - .gradle
+    - __pycache__
+    - .venv
+    - venv
+    - .tox
+    - .pytest_cache
+    - .mypy_cache
+    - .git
+    - .svn
+    - .hg
+    - $recycle.bin
+    - .trash
+    - .ds_store
+    - appdata
+    - temp
+    - tmp
+    - .next
+    - .nuxt
+  # Paths from the configuration (source: configs/migration.config.yaml:17-19, source_system.excluded_paths).
+  # A relative path is resolved below the user's home folder; a file is excluded if its absolute path
+  # starts with one of them, compared case-insensitively (manifest.py:143-148, 170-175). Set per run
+  # in the unattended config.
+  excluded_paths:
+    - AppData/Local/Temp
+    - AppData/Local/Cache
+
+# ---------------------------------------------------------------------------
+# Rules per layer (first match wins)
+# ---------------------------------------------------------------------------
+rules:
+
+  files:
+    - id: R-F1
+      condition: file is not selected by the configuration
+      predict: not_migrated
+      reason: not_selected
+    - id: R-F2
+      condition: a component of the file's path is in limits.excluded_folder_names, or the path starts with one of limits.excluded_paths
+      predict: not_migrated
+      reason: excluded_folder
+    - id: R-F3
+      condition: file size > limits.max_file_size_bytes
+      predict: not_migrated
+      reason: size_limit
+    - id: R-F4
+      condition: otherwise
+      predict: automatic
+      reason: null
+
+  applications:
+    - id: R-A0
+      condition: the program is on the list inputs.excluded_programs
+      result: no item is created
+    - id: R-A1
+      condition: the mapping chain finds no proposal (stage none)
+      predict: not_migrated
+      reason: no_mapping
+      note: the readiness report cannot use the reference set, so every unmapped application is predicted no_mapping. no_equivalent is observed only (verification V3.5, from the reference set). There is no rule R-A2 (removed on purpose).
+    - id: R-A3
+      condition: the proposed equivalent is an external package (not in the Linux Mint repositories)
+      predict: manual
+      reason: external_package
+    - id: R-A4
+      condition: the proposed equivalent is available from the Linux Mint repositories (apt)
+      predict: automatic
+      reason: null
+    # Note: whether the proposal is the *correct* equivalent is not known before migration.
+    # A wrong proposal predicted as automatic is a prediction error (verification V6.3).
+
+  application_data:
+    - id: R-D1
+      condition: the data store is a credential store (app_set.yaml, credential_stores)
+      predict: not_migrated
+      reason: excluded_by_design
+    - id: R-D2
+      condition: the data type's source application or data store is not found on Windows
+      predict: not_migrated
+      reason: source_not_found
+    - id: R-D3
+      condition: path C
+      predict: manual
+      reason: proprietary_format
+    - id: R-D4
+      condition: >
+        path A, the data type copies the application's own database
+        (Firefox places.sqlite, Thunderbird abook.sqlite, prefs.js), and the major version of the
+        application on Windows is greater than the major version in target_versions
+      note: only the major version (the first number) is compared; suffixes such as esr are ignored. Example - Thunderbird 161.0 against 153.8.0esr gives version_mismatch; Firefox 160.0.1 against 161.0 does not.
+      predict: not_migrated
+      reason: version_mismatch
+    - id: R-D5
+      condition: path A or B, data store found
+      predict: automatic
+      reason: null
+      note: for path B, the expected loss of details from app_set.yaml is listed in the report
+
+  settings:
+    - id: R-S1
+      condition: the setting (S1–S7) is not present in the profile (e.g. S7 without a mail application)
+      result: no item is created
+    - id: R-S2
+      condition: the setting is in tool_capabilities
+      predict: automatic
+      reason: null
+    - id: R-S3
+      condition: otherwise
+      predict: manual
+      reason: not_supported
+
+  hardware:
+    note: hardware_check results are shown as warnings in the readiness report. They create no items and change no prediction.
+
+# ---------------------------------------------------------------------------
+# Reason codes: the one final list. app_set.yaml and verification_rules.md refer to it and have no list of their own.
+# ---------------------------------------------------------------------------
+reason_codes:
+
+  predicted_and_observed:          # can be predicted here and observed in verification
+    not_selected: file not selected by the configuration
+    excluded_folder: file lies in a folder the tool skips
+    size_limit: file larger than the size limit
+    no_mapping: no proposal from the mapping chain (every unmapped application)
+    external_package: equivalent exists only outside the Linux Mint repositories; install instructions given
+    excluded_by_design: credentials and similar data, never migrated
+    source_not_found: source application or data store not found on Windows
+    proprietary_format: no common data format (path C); instructions given
+    version_mismatch: the Linux application is older than the Windows one and refuses or resets the data
+    not_supported: the tool has no apply rule for this setting
+
+  observed_only:                   # found only in verification (V2–V5)
+    no_equivalent: the reference set names no suitable Linux equivalent (expected result for such applications)
+    copy_failed: file did not get into the bundle
+    write_failed: file is in the bundle but was not written on Linux
+    hash_mismatch: file arrived with a different SHA-256
+    not_installed: application was not installed
+    launch_failed: application installed but failed the launch check
+    wrong_equivalent: a different application than the reference set names was installed
+    incomplete_transfer: some, but not all, records of a data type arrived
+    unverifiable: the item could not be checked
+
+  rule_gap:
+    unpredicted: no readiness rule matched (reported as a gap in the rules)
+
+# Cause groups for the failure analysis (RQ1, "why").
+# Assigned after the runs from the observed reason code, not by the tool.
+cause_groups:
+  no_linux_equivalent: [no_equivalent]
+  mapping_error: [no_mapping, wrong_equivalent]   # no_mapping only where the reference set has an equivalent; otherwise no_linux_equivalent
+  installation_failure: [not_installed, launch_failed]
+  distribution_outside_repositories: [external_package]
+  proprietary_data_format: [proprietary_format]
+  excluded_by_design: [excluded_by_design]
+  application_version_difference: [version_mismatch]
+  tool_configuration_limit: [not_selected, excluded_folder, size_limit, not_supported]
+  source_missing: [source_not_found]
+  transfer_failure: [copy_failed, write_failed, hash_mismatch, incomplete_transfer]
+  not_verifiable: [unverifiable]
+  tool_defect: []   # assigned in addition to the group above when a failure is traced to a bug in the tool
