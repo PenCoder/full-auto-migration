@@ -10,13 +10,14 @@
 # VERSIONS: fixed on 2026-12-02 (rule 3 in test_profiles.md: versions stay fixed from the first
 # successful build). Build 1 installed the latest versions without -Version; the versions below are
 # the ones build 1 recorded in run1.json (list_content.ps1: apps_winget, same in apps_registry):
-#   7zip.7zip            26.06.00.0
+#   7zip.7zip            26.06   (build 1 recorded 26.06.00.0 as the installed version; the
+#                                 version in the winget manifest is 26.06)
 #   Mozilla.Thunderbird  161.0
 # Do not change them until submission.
 
 param(
     [string]$FixtureRoot = (Join-Path $PSScriptRoot '..\fixtures'),
-    [string]$SevenZipVersion = '26.06.00.0',
+    [string]$SevenZipVersion = '26.06',
     [string]$ThunderbirdVersion = '161.0'
 )
 

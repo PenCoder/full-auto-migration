@@ -39,7 +39,7 @@ Four simulated Windows users for the test bench. Each profile is built by a scri
 | App data, path C | Outlook mailbox | – | – | – |
 | Settings | 4 | 4 | 4 | 4 |
 
-**Versions.** Versions fixed on [G1 date]; installed at these versions in sprint 1. The versions in the application tables are the current winget releases of 02/12/2026 (`winget show --id <id> --exact --source winget`); they are checked again before G1. Exceptions: Microsoft Edge is pre-installed (the version of snapshot win-base, updates disabled); Microsoft 365 Apps and classic Outlook are not installed with winget, so their build is recorded when they are installed.
+**Versions.** Versions fixed on 2 December 2026; installed at these versions in sprint 1. The versions in the application tables are the current winget releases of 02/12/2026 (`winget show --id <id> --exact --source winget`); they are fixed. Exceptions: Microsoft Edge is pre-installed (the version of snapshot win-base, updates disabled); Microsoft 365 Apps and classic Outlook are not installed with winget, so their build is recorded when they are installed.
 
 ---
 
