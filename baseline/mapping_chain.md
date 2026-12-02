@@ -22,7 +22,9 @@ Each application is tried against the stages in this order. The first stage that
 | M1.2 | **Each result records its stage:** `exact`, `fuzzy`, `repology` or `none`, together with the package and, for `fuzzy`, the similarity. The stage is kept in the readiness report and in `migration_report.json` so that the evaluation can count matches and correct matches per stage. |
 | M1.3 | **No match in any stage** gives stage `none`; the readiness report predicts `not_migrated` with reason `no_mapping` for every such application (it cannot use the reference set). Verification reports `no_equivalent` instead when the reference set names no suitable equivalent (`verification_rules.md` V3.5). |
 | M1.4 | **Guided and Balanced mode stay offline:** stages 1 and 2 only. Stage 3 never runs outside Expert mode (CLAUDE.md rule 5). The mapping evaluation therefore runs in Expert mode. |
-| M1.5 | **Fixed before any evaluation run:** the similarity threshold of stage 2, and the rule for accepting a Repology hit in stage 3 (which repository, which package name). Both are developed on `testbench/dev_apps.csv` (M2.2) in sprint 2 and frozen at G2 (tag `tool-g2`). Their values are recorded in `src/analysis/matching.py` at that tag, not in this file, so that fixing them does not change the baseline after G1. |
+| M1.5 | **Fixed before any evaluation run:** the similarity threshold of stage 2, and the rule for accepting a Repology hit in stage 3 (which repository, which package name). Both are developed on `testbench/dev_apps.csv` (M2.2) in sprint 2 and frozen at G2 (tag `tool-g2`). |
+
+The final values are written into this file at G2, with a change log entry.
 
 ---
 
