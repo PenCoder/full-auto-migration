@@ -20,28 +20,7 @@
 
 version: "1.1"
 
-# Reason codes for items that do not end as "automatic". The readiness rules (p8) use the same list.
-# Final list fixed with the readiness rules (p8).
-reason_codes:
-  - proprietary_format    # no common format; manual step (path C)
-  - excluded_by_design    # credentials and similar data are never exported
-  - source_not_found      # the Windows application or its data file was not found
-  - size_limit            # file larger than the size rule
-  - no_equivalent         # no suitable Linux application
-  - not_supported         # the tool cannot handle this item
-  - version_mismatch      # the Linux version of the application is older than the Windows version and cannot read the copied database
-  - out_of_scope          # not part of what the study measures
-  - excluded_folder       # file lies in a folder the tool never copies (for example a folder named temp or tmp)
-  - not_selected          # file type or folder is not selected in the configuration
-  - copy_failed           # file did not get into the bundle (or, if the bundle has it, was not written on Linux)
-  - hash_mismatch         # file arrived with a different SHA-256
-  - no_mapping            # the tool found no Linux package for an application that has an equivalent in the reference set
-  # Codes used only by the verification rules (verification_rules.md):
-  - unverifiable          # the item cannot be checked
-  - incomplete_transfer   # some records of an application data type arrived, not all
-  - not_installed         # the expected application is not installed
-  - launch_failed         # the application is installed but fails the launch check
-  - wrong_equivalent      # the tool installed another application than the reference set names
+# Reason codes: one list for all baseline files, in baseline/readiness_rules.yaml (reason_codes).
 
 general:
   # Credential stores are never exported (CLAUDE.md rule 4). Each store found on the source system
