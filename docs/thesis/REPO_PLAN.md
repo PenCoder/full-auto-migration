@@ -18,9 +18,10 @@ baseline/                         frozen at G1 (tag baseline-g1)
   app_set.yaml                    data types: export, import, verification rule, expected limitations
   test_profiles.md                the ≥ 4 test profiles and their content lists
   verification_rules.md           per layer (Section 4.3 of the exposé)
+  mapping_chain.md                the mapping chain (exact → fuzzy → Repology) and the independence rules
   readiness_rules.yaml            Table 5, with version: "1.0"
   labelling_rules.md              how the reference set is labelled
-  reference_set.csv               ~50 apps: windows_name, label, suitable, source, checked_on, second_label
+  reference_set.csv               ~50 apps: windows_name, winget_id, label, suitable, source, checked_on, second_label
   test_scenarios.md               Table 10
 src/
   services/appdata/               base.py, firefox.py, edge_bookmarks.py, thunderbird.py, outlook_contacts.py
@@ -30,7 +31,9 @@ testbench/
   profiles/                       office.ps1, student.ps1, home.ps1, technical.ps1, common.ps1
   vm/                             reset.sh, run_profile.sh, config.env (VM and snapshot names)
   linux/verify.py                 applies verification rules, writes items.json per run
-  configs/                        unattended configuration files, one per test profile
+  configs/                        unattended configuration files, one per test profile; every measured run sets:
+                                  no mapping overrides, file choice mode `all_files`, App Shortcuts excluded
+  dev_apps.csv                    development applications for the matching procedure (sprint 2, not in the reference set)
 evaluation/
   completeness.py                 RQ1: states per layer and profile, cause groups
   prediction.py                   RQ2: 3 × 3 confusion matrix, agreement, precision/recall per state

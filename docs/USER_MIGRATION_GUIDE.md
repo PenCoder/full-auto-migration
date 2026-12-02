@@ -128,7 +128,7 @@ Open the migration tool on Linux Mint and switch to **Linux Restore** mode (the 
 Click **Restore Files**. The tool will:
 
 1. Read your backup bundle and manifest
-2. Copy all files to `~/Restored_Migration/`
+2. Copy your files back: standard folders (Documents, Pictures, Music, Videos, Desktop, Downloads) go to the folders with the same name in your home directory (for example `~/Documents`); any other folder goes to `~/Restored_Migration/<folder>/`
 3. Verify each file against its checksum to confirm nothing was corrupted
 4. Generate a restore report
 
@@ -172,7 +172,7 @@ For applications marked as `external`, follow the link in the recommendation not
 |---|---|
 | Scan finds no applications | Run as Administrator; check that the registry scan completed |
 | Backup creation fails | Ensure you have write access to the backup folder and enough disk space |
-| A file is listed as missing after restore | Manually copy it from your USB backup to `~/Restored_Migration/` |
+| A file is listed as missing after restore | Manually copy it from your USB backup to its folder (for example `~/Documents`; `~/Restored_Migration/<folder>/` for folders that are not standard folders) |
 | Application not in the mapping list | Search the Linux Mint Software Manager or visit [repology.org](https://repology.org) |
 | Sovereignty Score is below 75% | Review the failed and missing file lists in the validation report |
 

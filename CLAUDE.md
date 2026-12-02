@@ -38,10 +38,14 @@ before starting a task.
 - `src/cli.py` – Typer CLI (`scan`, `backup`, `recommended`, `validate`, `restore`, `report`, `usb`, ...).
 - `src/inventory/` – Windows inventory: software, hardware, settings (registry/PowerShell), shortcuts.
 - `src/analysis/software_mapping.py` – mapping engine 1 (used by the CLI and `migration_service`).
-- `src/services/recommendations/app_recommender.py` – mapping engine 2 (GUI recommendations, Repology lookup).
-  The thesis merges both into one chain: exact → fuzzy → Repology. Repology runs only in Expert mode.
+- `src/services/recommendation_service.py` – used by the GUI and the CLI `scan`; it calls engine 1's
+  `resolve_mapping` and, in Expert mode only, asks Repology whether the proposed package exists.
+- `src/services/recommendations/app_recommender.py` – mapping engine 2. Not used by the GUI or the CLI (only
+  through `services/registry.py` and `core/workflow.py`); it queries Repology without a mode check.
+  The thesis replaces both with one chain (exact → fuzzy → Repology, Repology only in Expert mode), defined in
+  `baseline/mapping_chain.md` and built in sprint 2.
 - `src/backup/` – bundle archive and manifest with per-file SHA-256.
-- `src/services/restore_service.py` – restore on Linux: files to `~/Restored_Migration/`, hash
+- `src/services/restore_service.py` – restore on Linux: standard folders (Documents, Pictures, Desktop, ...) to the same-named folders in `~`, other top-level folders to `~/Restored_Migration/<folder>/` (`_resolve_destination`), hash
   verification, apt installs (`_install_applications`), wallpaper and theme, shortcuts, restore report.
 - `src/services/settings_service.py` – settings plan.
 - `src/qt_ui/` – GUI (pages, controllers, widgets).
