@@ -76,3 +76,6 @@ logs/
 CLAUDE.local.md
 *cache/
 misc/site/
+
+# Thesis exposé: kept locally, not committed
+docs/thesis/expose.md

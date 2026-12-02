@@ -6,7 +6,7 @@ Four simulated Windows users for the test bench. Each profile is built by a scri
 
 1. **One user account.** The same local user name in every profile.
 2. **Fixed, synthetic content.** The same files, values and records on every build. No personal data.
-3. **Fixed versions.** Applications are installed with winget. The version installed at the first successful build is recorded in the profile's content list and stays fixed until submission.
+3. **Fixed versions.** Applications are installed with winget. The version installed at the first successful build is recorded in the profile's content list and stays fixed until submission. The full profiles (sprint 1) install the versions listed in the application tables, which are fixed before G1. If the Linux version of an application is older than the Windows version, items that copy its own database may fail with `version_mismatch` (see `app_set.yaml`); both versions are recorded per run. The versions in `office_min.ps1` (Thunderbird 161.0, 7-Zip 26.06.00.0) were fixed for the feasibility check only.
 4. **Reference set.** Every application listed here is also an entry in `reference_set.csv`, with the same expected Linux equivalent.
 5. **No credentials.** Profiles never store passwords. Accounts in mail programs are local only, without a password.
 6. **Coverage.** Together, the four profiles cover all four layers and all three paths (A, B, C).
@@ -15,7 +15,8 @@ Four simulated Windows users for the test bench. Each profile is built by a scri
 
 | Topic | Decision | Reason |
 |---|---|---|
-| Microsoft Office and Outlook | Microsoft 365 Apps from the JMU student licence, installed in the office profile. Outlook (classic) uses a local data file (PST) with no mail account. Office updates are disabled by policy. | JMU offers Microsoft 365 to students free of charge. A local PST needs no mail server and holds no credentials. |
+| Microsoft Office and Outlook | Microsoft 365 Apps from the JMU student licence, installed in the office profile. Outlook (classic) uses a local data file (PST) with no mail account. Office updates are disabled by policy. The office profile is built on its own snapshot `win-office` (built in sprint 1). The new Outlook that comes with Windows is not a source: if classic Outlook or its data file is not found, the item ends as not migrated with reason `source_not_found`. | JMU offers Microsoft 365 to students free of charge. A local PST needs no mail server and holds no credentials. |
+| Thunderbird mail store | The profile script sets the mbox store type (the Thunderbird default, not maildir) and records it. | The data type `appdata:thunderbird:local_messages` is defined for mbox. |
 | Office licence sign-in | Done once while building the office profile. It is a licence activation, not profile content, and is not migrated. | Keeps credentials out of the measured items. |
 | Default browser and mail app | Not set by script. Each profile keeps the defaults Windows sets after the apps are installed; the content list records which ones they are. | Windows 11 protects default-app choices against scripted changes. |
 | Display language | English in all profiles. Keyboard layout and regional format vary. | A display language change needs a language-pack download. |
@@ -33,9 +34,12 @@ Four simulated Windows users for the test bench. Each profile is built by a scri
 | Applications: alternative on Linux | 3 | 3 | 2 | 2 |
 | Applications: no suitable equivalent | 1 | – | 1 | 1 |
 | App data, path A | Thunderbird | Firefox | Firefox | Firefox, Thunderbird |
+| App data, path A: Thunderbird account settings | 1 | – | – | 1 |
 | App data, path B | Edge bookmarks, Outlook contacts | Edge bookmarks | – | – |
 | App data, path C | Outlook mailbox | – | – | – |
 | Settings | 4 | 4 | 4 | 4 |
+
+**Versions.** Versions fixed on [G1 date]; installed at these versions in sprint 1. The versions in the application tables are the current winget releases of 02/12/2026 (`winget show --id <id> --exact --source winget`); they are checked again before G1. Exceptions: Microsoft Edge is pre-installed (the version of snapshot win-base, updates disabled); Microsoft 365 Apps and classic Outlook are not installed with winget, so their build is recorded when they are installed.
 
 ---
 
@@ -53,23 +57,24 @@ Works in an administration with documents, e-mail and PDFs.
 | `Videos\` | 1 .mp4 of 600 MB (size rule) |
 
 **Applications**
-| Windows application | Expected on Linux | Kind |
-|---|---|---|
-| Microsoft Edge (pre-installed) | Firefox | alternative |
-| Microsoft 365 Apps: Word, Excel, PowerPoint | LibreOffice | alternative |
-| Microsoft Outlook (classic) | Thunderbird | alternative |
-| Mozilla Thunderbird | Thunderbird | same app |
-| 7-Zip | 7-Zip (`7zip` package) | same app |
-| Microsoft PowerToys | none | no suitable equivalent |
+| Windows application | Version | Expected on Linux | Kind |
+|---|---|---|---|
+| Microsoft Edge (pre-installed) | 158.0.4370.45 (pre-installed, snapshot win-base) | Firefox | alternative |
+| Microsoft 365 Apps: Word, Excel, PowerPoint | build recorded at install (not in winget) | LibreOffice | alternative |
+| Microsoft Outlook (classic) | same build as Microsoft 365 Apps | Thunderbird | alternative |
+| Mozilla Thunderbird | 161.0 | Thunderbird | same app |
+| 7-Zip | 26.06 | 7-Zip (`7zip` package) | same app |
+| Microsoft PowerToys | 0.102.3101 | none | no suitable equivalent |
 
 **Application data**
 | Data | Amount | Path |
 |---|---|---|
-| Edge bookmarks | 30 in 3 folders | B → Firefox (HTML bookmark file) |
-| Outlook contacts | 25 | B → Thunderbird (vCard or CSV) |
+| Edge bookmarks | 30 in 3 folders | B → Firefox (HTML bookmark file; written into the folder "From Microsoft Edge") |
+| Outlook contacts | 25 | B → Thunderbird (vCard 2.1; written into the address book "From Outlook") |
 | Outlook mailbox | 40 messages in 2 folders | C → manual step with instructions |
 | Thunderbird local messages | 50 in Local Folders | A |
 | Thunderbird contacts | 20 | A |
+| Thunderbird account settings | 1 local account "Local test account", no server, no password | A |
 
 **Settings**
 | Setting | Value |
@@ -95,14 +100,14 @@ Studies, reads and writes papers, browses a lot.
 | `Music\` | 10 .mp3 |
 
 **Applications**
-| Windows application | Expected on Linux | Kind |
-|---|---|---|
-| Mozilla Firefox | Firefox | same app |
-| Microsoft Edge (pre-installed) | Firefox | alternative |
-| SumatraPDF | Okular | alternative |
-| Notepad++ | Kate | alternative |
-| VLC media player | VLC | same app |
-| Zotero | Zotero | same app |
+| Windows application | Version | Expected on Linux | Kind |
+|---|---|---|---|
+| Mozilla Firefox | 160.0.1 | Firefox | same app |
+| Microsoft Edge (pre-installed) | 158.0.4370.45 (pre-installed, snapshot win-base) | Firefox | alternative |
+| SumatraPDF | 3.6.1 | Okular | alternative |
+| Notepad++ | 8.9.9.1 | Kate | alternative |
+| VLC media player | 3.0.24 | VLC | same app |
+| Zotero | 10.0.8 | Zotero | same app |
 
 **Application data**
 | Data | Amount | Path |
@@ -134,14 +139,14 @@ Uses the computer for photos, music, videos and the web.
 | `Documents\` | 5 .pdf, 3 .docx |
 
 **Applications**
-| Windows application | Expected on Linux | Kind |
-|---|---|---|
-| Mozilla Firefox | Firefox | same app |
-| VLC media player | VLC | same app |
-| Spotify | Spotify (external package, not in the Mint repositories) | same app |
-| IrfanView | nomacs | alternative |
-| Paint.NET | Pinta | alternative |
-| iCloud for Windows | none | no suitable equivalent |
+| Windows application | Version | Expected on Linux | Kind |
+|---|---|---|---|
+| Mozilla Firefox | 160.0.1 | Firefox | same app |
+| VLC media player | 3.0.24 | VLC | same app |
+| Spotify | 1.3.11.2657.gab535a3f4acc | Spotify (external package, not in the Mint repositories) | same app |
+| IrfanView | 4.76 | nomacs | alternative |
+| Paint.NET | 5.2 | Pinta | alternative |
+| iCloud for Windows | 7.21.0.23 | none | no suitable equivalent |
 
 **Application data**
 | Data | Amount | Path |
@@ -171,16 +176,16 @@ A developer or power user with many small files and tools.
 | `Desktop\` | 5 .txt |
 
 **Applications**
-| Windows application | Expected on Linux | Kind |
-|---|---|---|
-| Mozilla Firefox | Firefox | same app |
-| Mozilla Thunderbird | Thunderbird | same app |
-| Git | git | same app |
-| Python 3 | python3 | same app |
-| Visual Studio Code | Visual Studio Code (external package, not in the Mint repositories) | same app |
-| KeePass | KeePassXC | alternative |
-| WinSCP | FileZilla | alternative |
-| Microsoft Power BI Desktop | none | no suitable equivalent |
+| Windows application | Version | Expected on Linux | Kind |
+|---|---|---|---|
+| Mozilla Firefox | 160.0.1 | Firefox | same app |
+| Mozilla Thunderbird | 161.0 | Thunderbird | same app |
+| Git | 2.56.1 | git | same app |
+| Python 3 | 3.15.2 | python3 | same app |
+| Visual Studio Code | 1.148.0 | Visual Studio Code (external package, not in the Mint repositories) | same app |
+| KeePass | 2.62.0 | KeePassXC | alternative |
+| WinSCP | 6.7.1 | FileZilla | alternative |
+| Microsoft Power BI Desktop | 2.160.1151.0 | none | no suitable equivalent |
 
 **Application data**
 | Data | Amount | Path |
@@ -189,6 +194,7 @@ A developer or power user with many small files and tools.
 | Firefox history | 150 entries | A |
 | Thunderbird local messages | 30 in Local Folders | A |
 | Thunderbird contacts | 10 | A |
+| Thunderbird account settings | 1 local account "Local test account", no server, no password | A |
 
 **Settings**
 | Setting | Value |
