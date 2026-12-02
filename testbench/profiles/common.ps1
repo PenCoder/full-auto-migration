@@ -56,8 +56,12 @@ function Install-WingetApp {
     Write-Host "winget $($wingetArgs -join ' ')"
     & winget @wingetArgs
     $code = $LASTEXITCODE
-    # 0x8A150061 = package already installed. Fine for a re-run, but say so.
-    if ($code -eq -1978335135) {
+    # Two winget codes mean "already there, nothing to do". Fine for a re-run, but say so:
+    #   0x8A150061 (-1978335135) package already installed
+    #   0x8A15002B (-1978335189) installed, and no applicable upgrade (winget tries to upgrade)
+    # The version actually present is recorded by list_content.ps1, so a wrong version
+    # would still show up when the two builds are compared.
+    if ($code -eq -1978335135 -or $code -eq -1978335189) {
         Write-Warning "$Id is already installed; nothing changed."
     }
     elseif ($code -ne 0) {
