@@ -2,7 +2,7 @@
 
     python testbench/compare_content.py run1.json run2.json
 
-Prints every difference (files, apps, settings), or "identical". Exit code 0 if identical, 1 if not.
+Prints every difference (files, apps_registry, apps_winget, settings), or "identical". Exit code 0 if identical, 1 if not.
 Used for the feasibility check: build the profile twice, the two lists must be identical.
 """
 from __future__ import annotations
@@ -42,6 +42,14 @@ def _as_table(entries: list[dict[str, Any]], key: str, value: str, section: str)
     return table
 
 
+def _versions_by_name(entries: list[dict[str, Any]]) -> dict[str, list[str]]:
+    """{display_name: sorted list of versions} for the registry program list."""
+    table: dict[str, list[str]] = {}
+    for entry in entries:
+        table.setdefault(entry["display_name"], []).append(entry["version"])
+    return {name: sorted(versions) for name, versions in table.items()}
+
+
 def compare(first: dict[str, Any], second: dict[str, Any]) -> list[str]:
     """Return a list of difference lines; empty means identical."""
     lines: list[str] = []
@@ -49,8 +57,11 @@ def compare(first: dict[str, Any], second: dict[str, Any]) -> list[str]:
         lines.append(f"schema_version: {first.get('schema_version')} -> {second.get('schema_version')}")
     lines += _diff_table("files", _as_table(first["files"], "path", "sha256", "files"),
                          _as_table(second["files"], "path", "sha256", "files"))
-    lines += _diff_table("apps", _as_table(first["apps"], "id", "version", "apps"),
-                         _as_table(second["apps"], "id", "version", "apps"))
+    # Registry: the same display name may appear with several versions, so compare version lists.
+    lines += _diff_table("apps_registry", _versions_by_name(first["apps_registry"]),
+                         _versions_by_name(second["apps_registry"]))
+    lines += _diff_table("apps_winget", _as_table(first["apps_winget"], "id", "version", "apps_winget"),
+                         _as_table(second["apps_winget"], "id", "version", "apps_winget"))
     lines += _diff_table("settings", first["settings"], second["settings"])
     return lines
 

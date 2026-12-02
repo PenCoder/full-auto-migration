@@ -1,7 +1,8 @@
 # list_content.ps1 - writes the content list of the current user as sorted JSON.
-# Contains: files (relative path + SHA-256), installed apps from winget (id + version),
-# and the three settings (keyboard layout, time zone, wallpaper). No dates or timestamps,
-# so two builds of the same profile give identical files.
+# Contains: files (relative path + SHA-256), installed programs from the registry uninstall keys
+# (display name + version), installed packages from winget (id + version), and the three settings
+# (keyboard layout, time zone, wallpaper). The two program lists are separate sections so they can
+# be compared. No dates or timestamps, so two builds of the same profile give identical files.
 #
 #   C:\testbench\profiles\list_content.ps1 -OutputPath C:\testbench\out\run1.json
 
@@ -47,6 +48,37 @@ foreach ($key in (Get-SortedByOrdinal -Keys @($hashByPath.Keys))) {
     $files += [ordered]@{ path = $key; sha256 = $hashByPath[$key] }
 }
 
+# --- applications (registry uninstall keys) --------------------------------
+# 64-bit and 32-bit (WOW6432Node) machine keys, and the current user's key.
+# Entries without a DisplayName are skipped (updates, leftovers); so are system components
+# (SystemComponent = 1). An identical name + version found twice (for example in two hives)
+# is listed once; the same name with two versions is listed twice.
+$uninstallKeys = @(
+    'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
+)
+function Get-RegistryValue {
+    # Value of a registry property, or '' if the entry does not have it (StrictMode-safe).
+    param($Entry, [string]$Name)
+    $prop = $Entry.PSObject.Properties[$Name]
+    if ($null -eq $prop -or $null -eq $prop.Value) { return '' }
+    return $prop.Value
+}
+$programKeys = @{}   # "name<NUL>version" -> record
+foreach ($path in $uninstallKeys) {
+    foreach ($entry in @(Get-ItemProperty -Path $path -ErrorAction SilentlyContinue)) {
+        $displayName = [string](Get-RegistryValue $entry 'DisplayName')
+        if ($displayName.Trim() -eq '') { continue }
+        if ("$(Get-RegistryValue $entry 'SystemComponent')" -eq '1') { continue }
+        $displayVersion = ([string](Get-RegistryValue $entry 'DisplayVersion')).Trim()
+        $programKeys[$displayName.Trim() + [char]0 + $displayVersion] = [ordered]@{
+            display_name = $displayName.Trim(); version = $displayVersion }
+    }
+}
+$apps_registry = @()
+foreach ($key in (Get-SortedByOrdinal -Keys @($programKeys.Keys))) { $apps_registry += $programKeys[$key] }
+
 # --- applications (winget) -----------------------------------------------
 # "winget export --include-versions" gives id and version as JSON, so no table parsing is needed.
 $exportFile = Join-Path ([IO.Path]::GetTempPath()) ('winget_export_' + [Guid]::NewGuid().ToString('N') + '.json')
@@ -64,9 +96,9 @@ foreach ($source in $export.Sources) {
         $versionById[[string]$pkg.PackageIdentifier] = [string]$pkg.Version
     }
 }
-$apps = @()
+$apps_winget = @()
 foreach ($key in (Get-SortedByOrdinal -Keys @($versionById.Keys))) {
-    $apps += [ordered]@{ id = $key; version = $versionById[$key] }
+    $apps_winget += [ordered]@{ id = $key; version = $versionById[$key] }
 }
 
 # --- settings --------------------------------------------------------------
@@ -91,9 +123,10 @@ $settings = [ordered]@{
 
 # --- write -----------------------------------------------------------------
 $content = [ordered]@{
-    schema_version = '1.0'
+    schema_version = '1.1'
     files          = @($files)
-    apps           = @($apps)
+    apps_registry  = @($apps_registry)
+    apps_winget    = @($apps_winget)
     settings       = $settings
 }
 # ConvertTo-Json (5.1) turns a one-element array into a plain object when it is piped,
@@ -103,4 +136,4 @@ $outDir = Split-Path -Parent $OutputPath
 if ($outDir) { New-Item -ItemType Directory -Path $outDir -Force | Out-Null }
 # UTF-8 without BOM, so Python reads it with encoding utf-8.
 [IO.File]::WriteAllText($OutputPath, $json, (New-Object Text.UTF8Encoding($false)))
-Write-Host "Wrote $OutputPath ($($files.Count) files, $($apps.Count) apps)"
+Write-Host "Wrote $OutputPath ($($files.Count) files, $($apps_registry.Count) registry programs, $($apps_winget.Count) winget packages)"
